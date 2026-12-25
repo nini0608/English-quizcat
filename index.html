@@ -1,0 +1,197 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>QuizCat  英文大挑戰</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202846;background:radial-gradient(#e9dfca 1px,transparent 1.4px) 0 0/23px 23px,#fff9ea;font: bold 17px Arial,"Noto Sans CJK TC",sans-serif}header,section,.line,button,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:24px 5%}.brand{font:1000 29px Arial;letter-spacing:-1.5px;cursor:pointer}button,input,article{border:2.5px solid #202846;border-radius:15px;background:white;color:inherit;font:inherit}button{cursor:pointer;justify-content:center;padding:11px 19px;box-shadow:0 4px #202846;transition:.14s}button:hover{transform:translateY(-2px);background:#fff2bb}button:active{transform:translateY(3px);box-shadow:none}svg{stroke:#202846;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;width:23px;height:23px}
+main{text-align:center;margin:clamp(20px,6vh,85px) auto 50px;width:min(90%,480px);position:relative}h1{font-size:clamp(43px,7vw,74px);letter-spacing:2px;line-height:1.2;margin:12px -5% 14px;font-weight:1000;-webkit-text-stroke:1.5px}em{font-style:normal;color:#ff754e;-webkit-text-stroke:2px #202846;text-shadow:0 4px #202846}small{font-size:15px;color:#626880}article{padding:32px 36px 36px;border-radius:26px;box-shadow:5px 7px #202846;margin:37px auto 22px;text-align:left;position:relative}label{display:flex;gap:8px;align-items:center;margin-bottom:9px}input{width:100%;padding:15px 17px;background:#fafafc;border:2px solid #ced0dd;border-radius:12px;margin-bottom:23px;font-size:18px;font-weight:500}input:focus{outline:2px solid #8273ed;border-color:transparent}input::placeholder{color:#9297aa}.go{background:#ffd44d;width:100%;font-size:21px;padding:14px;margin-top:6px}.tag{color:#6653bf;letter-spacing:3px;font:900 16px Arial;letter-spacing:3px}#msg{color:#bf352b;text-align:center;margin:18px auto}.art{position:absolute;width:160px;height:auto;stroke-width:3;pointer-events:none}.cat{right:-67px;top:-88px;width:131px;transform:rotate(10deg)}.pencil{left:-234px;top:104px}.book{right:-246px;top:352px}.star{width:48px;left:-100px;top:450px}.wide{width:min(92%,690px);margin-top:12px}h2{margin:15px 0 24px}.choice{width:100%;margin:12px 0;justify-content:flex-start;box-shadow:0 2px}.right{background:#c4f3d9}.wrong{background:#ffd3ca}button:disabled{pointer-events:none}.line{border-top:1px solid #ddd;padding:13px 0;flex-wrap:wrap;overflow-wrap:anywhere}progress{width:100%;accent-color:#7865d8}p{line-height:1.7}#top{font-size:16px}
+@media(max-width:980px){.pencil,.book,.star{display:none}}@media(max-width:650px){header{padding:17px 5%}.brand{font-size:23px;gap:5px}#top{padding:9px 11px;font-size:14px}article{padding:25px 21px 29px;margin-top:52px}.cat{width:88px;right:0;top:-64px}main{margin-top:32px}.wide article{margin-top:18px}}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0}
+.grid button{padding:14px 6px;background:var(--color)}
+.team{margin:12px 0;border:2px solid #202846;border-radius:14px;background:white;overflow:hidden}
+summary,.summary{background:var(--color);padding:13px;cursor:pointer}
+.summary{cursor:default}
+.team .line{padding:12px}
+.team small{color:#333951;display:block;margin-top:6px}
+.points{float:right;font-size:19px}
+section{flex-wrap:wrap;overflow-wrap:anywhere}
+select{width:100%;padding:12px;font:inherit;border-radius:12px;margin:6px 0 15px;color:inherit;background:white}
+.go:disabled{opacity:.5}
+
+textarea{width:100%;min-height:140px;padding:10px;border-radius:10px;font:15px/1.6 sans-serif}
+.names{gap:8px;margin:0 0 14px}.names input{margin:0;padding:10px;font-size:16px}
+.wide{width:min(94%,1080px)}.wide article{margin:16px auto;padding:24px}
+.play{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+.panel{background:#f6f4ff;border-radius:18px;padding:18px}
+.panel h2{margin:0 0 12px}
+.team{overflow-wrap:anywhere}.points{margin-left:6px}
+.picked{background:#e0dbff}.trail{display:flex;gap:5px;margin:20px 0;flex-wrap:wrap}
+.trail b{flex:1;min-width:26px;text-align:center;border-radius:9px;background:#ecebf4;padding:7px 0;font-size:14px}
+.trail .past{background:#bcece2}.trail .now{background:#ffd44d;outline:2px solid}
+#clock{color:#ad3727}.choice{overflow-wrap:anywhere;text-align:left}
+@media(max-width:780px){.play{display:block}.panel{margin-top:24px}.wide article{padding:17px}.panel{padding:12px}}
+.studio{background:radial-gradient(ellipse at 50% -15%,#5245a0,transparent 62%),repeating-conic-gradient(from 0deg at 50% -20%,#ffffff06 0 8deg,transparent 8deg 19deg),#0a1032;color:#f1f4ff;min-height:100vh}
+.studio header{padding:16px 4%}.studio #top,.aids button{background:#28275a;color:white;border:1px solid #9b9dfc;box-shadow:none}
+.studio .wide{width:min(96%,1370px)}.studio .play{background:#111945eb;border:1px solid #757ad3;box-shadow:0 18px 50px #05062588,inset 0 1px 10px #6160c340;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr) 177px;gap:16px}
+.play>div:first-child{padding:8px;overflow-wrap:anywhere}
+.play h2{font-size:clamp(23px,2.25vw,34px);line-height:1.45}
+.play .panel,.ladder{background:#080f32a8;border:1px solid #3b4473;padding:14px;border-radius:18px}
+.play .panel h2,.ladder h3{color:#ffda70;font-size:20px;margin:0 0 9px}
+.studio small{color:#c3cbee}.studio .team{color:#111634;border:none}.team small{color:#252b50}.line small{color:#333}
+.avatar{font-size:23px}.points{font-size:15px;margin-top:5px}
+.ladder div{display:flex;justify-content:space-between;align-items:center;padding:9px 6px;border-radius:7px;margin-top:4px;background:#242c55;color:#cbd2fa;font:700 15px Arial}
+.ladder div span{font-size:13px;color:#ffdb73}.ladder .hit{background:#ffda70;color:#181c3c}.ladder .hit span{color:#614400}
+.studio .choice{background:linear-gradient(110deg,#262e73,#19204e);color:white;border:1.5px solid #858eee;padding:15px 18px;font-size:20px}
+.studio .choice:enabled:hover,.studio .picked{background:#6754cc}.studio .right{background:#106157;border-color:#86ffc2}.studio .wrong{background:#963c64}
+.studio .choice[class-unused]{opacity:.38;text-decoration:line-through}
+.live{color:#ffe184;letter-spacing:1px;margin-bottom:18px}
+.studio #clock{color:#ffce7d;font-size:21px}.studio .go{background:linear-gradient(#ffe78e,#ffbb38);color:#151337;box-shadow:0 4px #bb7823}
+.studio .trail b{background:#242c55;color:#b7c5ff}.studio .trail .now{background:#ffda70;color:#201a37}.studio .trail .past{background:#21615d;color:white}
+.aids{display:flex;gap:8px;margin-bottom:8px}.aids button{font-size:15px;padding:10px;flex:1}.aids button:disabled{opacity:.48}
+@media(max-width:1050px){.studio .play{grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr)}.ladder{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ladder h3,.ladder small{grid-column:1/-1}}
+@media(max-width:780px){.studio .play{display:block;padding:12px}.ladder{margin-top:14px;grid-template-columns:1fr 1fr}.studio .choice{font-size:17px;padding:12px}.studio .trail b{min-width:21px}.studio .trail{gap:3px}.studio .wide{width:94%}.studio .panel{padding:10px}.points{font-size:13px}.studio .play h2{margin:14px 0}.studio .live{font-size:15px}}
+[hidden]{display:none!important}#msg:not(:empty){position:fixed;bottom:8px;left:4%;right:4%;background:white;padding:10px;border-radius:10px;z-index:20}</style>
+<svg style="position:absolute;width:0;height:0"><defs>
+<g id="kitty" stroke-width="3"><path fill="#ffb343" d="M13 57 Q8 32 17 9 Q20 4 41 21 Q57 17 73 21 Q94 3 97 11 Q104 31 101 55 Q100 82 56 82 Q14 82 13 57Z"/><path stroke="#cf7424" stroke-width="5" d="M46 23l2 7m9-9v11m11-9-2 7"/><g fill="white"><circle cx="36" cy="49" r="16"/><circle cx="78" cy="49" r="16"/></g><path d="M52 48q5-5 10 0M21 47l-8-3m81 3 7-4M51 66q6 5 6-2 2 7 7 2"/><path stroke-width="6" d="M38 48v4m38-4v4"/><path stroke="#ff8065" stroke-width="5" d="M23 66h6m56 0h6"/></g>
+</defs></svg>
+<header><div class="brand" onclick="home()"><svg style="width:49px;height:42px" viewBox="0 0 114 90"><use href="#kitty"/></svg>QuizCat</div><button id="top"></button></header>
+<main id="app"></main><div id="msg" role="alert"></div>
+<template id="landing">
+<svg class="art pencil" viewBox="0 0 160 180"><g transform="rotate(32 80 90)"><rect x="60" y="17" width="40" height="120" rx="9" fill="#ff918e"/><path fill="#ffd447" d="M60 43h40v85H60z"/><path fill="#ffe6c4" d="M60 128l20 35 20-35-10-6-10 6-10-6z"/><path fill="#202846" d="M73 151h14l-7 12z"/><path fill="#9fe0db" d="M60 36h40v13H60z"/><path d="M70 122V50m20 72V50"/></g><path d="M51 28L40 16m2 27-21-3m20 18-12 5"/><path fill="#ff9772" d="M130 110q0 18-14 19 14 1 14 19 2-17 15-19-14-2-15-19Z"/></svg>
+<svg class="art book" viewBox="0 0 165 150"><g transform="rotate(16 80 80)"><path fill="#9c8aff" d="M10 42h145v85H94q-10 11-22 0H10Z"/><path fill="#fff" d="M17 34q35-8 65 9 27-17 66-9v83q-31-7-66 6-30-13-65-6Z"/><path d="M82 43v79M30 55l36 4M30 69l36 4m-36 10 26 3m42-26 34-5m-34 19 34-5m-34 19 21-3"/><path fill="#ff825c" d="M110 32v26l9-8 8 5V30Z"/></g><path d="M25 27l-9-12m24 9 1-17m13 20 8-9"/></svg>
+<svg class="art star" viewBox="0 0 50 50"><path fill="#ffda51" d="M25 2Q28 22 47 25Q28 27 25 48Q22 28 3 25Q22 22 25 2Z"/></svg>
+<div class="tag">✦ MILLION QUIZ ✦</div><h1>英文<em>大挑戰</em></h1><small>組隊挑戰百萬虛擬獎金！</small>
+<article><svg class="art cat" viewBox="0 0 114 96"><use href="#kitty"/><path fill="white" d="M12 78H103V94H12" stroke="none"/><path d="M9 78H104"/><g fill="#ffb343"><ellipse cx="28" cy="79" rx="13" ry="10"/><ellipse cx="86" cy="79" rx="13" ry="10"/></g></svg>
+<form><label for="room"><svg viewBox="0 0 24 24"><path d="M9 3L6 21M18 3l-3 18M3 9h18M2 15h18"/></svg>教室房號</label><input id="room" inputmode="numeric" placeholder="請輸入 6 位數房號" required maxlength="6" pattern="[0-9]{6}">
+<label for="nick"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></svg>你的暱稱</label><input id="nick" placeholder="請輸入暱稱" required maxlength="16"><button class="go">選擇組別 <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></form></article>
+</template>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="qrcode.js"></script>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+<script src="sync.js"></script>
+<script>
+const app=document.querySelector('main'),btn=document.querySelector('#top'),msg=document.querySelector('#msg')
+let auth=JSON.parse(sessionStorage.quizcat||'null'),last='',seq=0
+async function home(){
+if(auth){
+ if(!confirm('確定離開？開始後離開將無法重新加入。'))return
+ await remote({...auth,act:'leave'}).catch(()=>{})
+}
+sessionStorage.removeItem('quizcat');location.reload()}
+function landing(){
+ document.body.classList.remove('studio')
+btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 12v5q6 5 12 0v-5m4-3v8"/></svg>老師入口'
+if(location.hash==='#student')btn.hidden=true
+btn.onclick=()=>{
+ btn.hidden=false;btn.textContent='返回';btn.onclick=landing
+ app.innerHTML=`<article><h2>建立小組挑戰</h2>
+ <label for="count">隊伍數</label><select id="count">${Array.from({length:7},(_,j)=>'<option value="'+(j+2)+'" '+(j===2?'selected':'')+'>'+(j+2)+' 組</option>').join('')}</select>
+ <div class="grid names"></div>
+ <label for="bank">英文題庫</label><select id="bank"><option value="lesson">L5 · What Are You Doing?</option><option value="basic">基礎單字與文法</option><option value="custom">貼上自訂選擇題</option></select>
+ <div id="editor" hidden><small>沿用舊版格式，每行一題。支援單字、文法、時間、發音，正解放第一個，出題時隨機排列。</small><textarea id="custom" placeholder="文法|She ___ reading.|is|am|are"></textarea></div>
+ <label for="seconds">每題限時</label><select id="seconds"><option value="0">不限時</option><option>20</option><option selected>30</option><option>60</option></select>
+ <label><input type="checkbox" id="raceMode" checked style="width:20px;height:20px;margin:0">開啟搶答加分</label>
+ <small>每題最快送出的隊伍答對多得 1 星。每隊可用一次二選一及一次重選護盾。</small><button class="go">建立教室</button></article>`
+ const names=app.querySelector('.names')
+ const draw=()=>{const old=[...names.children].map(x=>x.value)
+ names.innerHTML=Array.from({length:+count.value},(_,j)=>'<input maxlength="12" aria-label="隊名 '+(j+1)+'" style="background:'+color(j+1)+'">').join('')
+ ;[...names.children].forEach((x,j)=>x.value=old[j]||'第 '+(j+1)+' 組')}
+ count.onchange=draw;draw()
+ bank.onchange=()=>editor.hidden=bank.value!=='custom'
+ app.querySelector('.go').onclick=()=>call('create',{race:raceMode.checked,count:+count.value,names:[...names.children].map(x=>x.value.trim()),seconds:+seconds.value,bank:bank.value,custom:custom.value})
+}
+app.innerHTML=landingTemplate()
+const code=new URLSearchParams(location.search).get('room')
+if(/^\d{6}$/.test(code))document.querySelector('#room').value=code
+app.querySelector('form').onsubmit=e=>{e.preventDefault();call('groups',{id:room.value,name:nick.value})}
+}
+function landingTemplate(){return document.querySelector('template').innerHTML}
+async function call(act,data={}){
+const n=++seq
+try{
+let s=await remote({...auth,act,...data})
+if(n!==seq)return
+if(s.error){if(auth){auth=null;sessionStorage.removeItem('quizcat');app.className='';landing()}msg.textContent=s.error;return}
+msg.textContent=''
+if(act==='groups'){
+ btn.hidden=false;btn.textContent='返回';btn.onclick=landing
+ app.innerHTML='<article><small>房號 '+data.id+' ・ '+esc(data.name)+'</small><h2>你是哪一組？</h2><div class="grid">'+s.names.map((title,j)=>'<button style="--color:'+color(j+1)+'">'+animal(j+1)+' '+esc(title)+'</button>').join('')+'</div></article>'
+ app.querySelectorAll('.grid button').forEach((b,j)=>b.onclick=()=>call('join',{...data,team:j+1}))
+ return
+}
+auth={id:s.id,key:s.key,host:s.teacher};sessionStorage.quizcat=JSON.stringify(auth)
+if(last!==JSON.stringify(s)){last=JSON.stringify(s);render(s)}
+}catch(e){msg.textContent='連線失敗，請確認匿名登入與資料庫規則。'+e.message;console.error(e)}
+finally{if(n===seq&&auth)setTimeout(()=>{if(n===seq)call('state')},900)}
+}
+const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;')
+function color(n){return ['#ffe798','#bcece2','#ffd2c1','#ded5ff','#b9dfff','#ffd4e9','#dcf2a7','#ffdab0'][n-1]}
+function animal(n){return ['🦊','🐯','🐬','🐼','🐸','🐰','🦁','🐨'][n-1]}
+function prize(stars,total){
+ const max=total+Math.floor(total/5)
+ const level=Math.min(12,Math.ceil(stars*12/max))
+ return [0,1000,3000,5000,10000,20000,40000,80000,120000,200000,350000,600000,1000000][level].toLocaleString('en-US')
+}
+function board(teams,team,a,q,done,correct,total){
+ const active=teams.filter(g=>g.size).sort((x,y)=>y.points-x.points)
+ const list=q||done?active:teams
+ const open=new Set([...app.querySelectorAll('details[open]')].map(d=>Number(d.dataset.group)))
+ return list.map(g=>{
+  const rank=active.findIndex(x=>x.points===g.points)+1
+  const heading=(done?'第 '+rank+' 名　':'')+'<span class="avatar">'+animal(g.number)+'</span> '+esc(g.title)+(team===g.number?'（我方）':'')
+  const status=!g.answered?'未作答':correct==null?'已送出': '選 '+ 'ABCD'[g.pick]+(g.pick===correct?' ✓ 答對':' ✗ 答錯')
+  const info=(g.first?'⚡ 首搶　':'')+(q?status+'　':'')+'在線 '+g.online+'/'+g.size+(g.gain?'　+'+g.gain+' ★':'')
+  const title='<span class="points">$'+prize(g.points,total)+' · ★ '+g.points+'</span>'+heading+'<small>'+info+'</small>'
+  const style='class="team" style="--color:'+color(g.number)+'"'
+  if(!a)return '<div '+style+'><div class="summary">'+title+'</div></div>'
+  const rows=a.filter(p=>p.team===g.number).map(p=>'<div class="line"><span>'+esc(p.name)+'</span><small>'+(p.online?'在線':'離線')+'</small>'+(p.submitted?'本題代表':'')+'</div>').join('')
+  return '<details '+style+' data-group="'+g.number+'" '+(open.has(g.number)?'open':'')+'><summary>'+title+'</summary>'+(rows||'<div class="line">等待組員加入</div>')+'</details>'
+ }).join('')
+}
+function render({help,race,teams,team,id,i,teacher:t,people:a,q,total,chosen,correct,name,remaining,reward}){
+ document.body.classList.add('studio');app.className='wide';btn.hidden=false;btn.textContent='離開教室';btn.onclick=home
+ const done=i===total,shown=correct!=null,locked=chosen!=null
+ const active=teams.filter(g=>g.size)
+ const side=board(teams,team,a,q,done,correct,total)
+ const first=teams.find(g=>g.first)
+ const max=total+Math.floor(total/5)
+ const stars=t?Math.max(0,...active.map(g=>g.points)):teams[team-1].points
+ const milestones=[...new Set(Array.from({length:Math.min(max,12)},(_,j)=>Math.floor((j*max)/Math.min(max,12))+1))]
+ const ladder='<div class="ladder"><h3>虛擬獎金階梯</h3><small>'+(t?'領先隊伍':'我方')+'　★ '+stars+'</small>'+milestones.reverse().map(n=>'<div class="'+(stars>=n?'hit':'')+'"><span>★ '+n+'</span>$'+prize(n,total)+'</div>').join('')+'</div>'
+ let html='<section><b>房號　'+id+'</b>'+(t?'老師控台':esc(teams[team-1].title)+' ・ '+esc(name))+'</section><article class="play"><div>'
+ if(q){
+  html+='<div class="live">'+(race?(first?'⚡ '+esc(first.title)+' 搶先送出':'⚡ 搶答中　首隊答對加 1 星'):'✦ 全班共答')+'</div>'
+  html+='<section>第 '+(i+1)+' / '+total+' 關　★ × '+reward+'<b id="clock">'+(remaining==null?'':remaining+' 秒')+'</b></section>'
+  html+='<div class="trail">'+Array.from({length:total},(_,j)=>'<b class="'+(j<i?'past':j===i?'now':'')+'">'+((j+1)%5===0?'★':j+1)+'</b>').join('')+'</div><h2>'+esc(q[0])+'</h2>'
+  if(!t&&!shown&&!locked&&q.length>3){
+   const used=help.retry||help.removed||help.miss!=null
+   html+='<div class="aids"><button id="half" '+(used||!help.half?'disabled':'')+'>½ 二選一 '+(help.half?'':'已用')+'</button><button id="shield" '+(used||!help.shield?'disabled':'')+'>◈ 重選護盾 '+(help.shield?'':'已用')+'</button></div>'
+   html+='<small>'+(help.miss!=null?'護盾生效！請再選一次。':help.retry?'已啟用護盾，答錯可以再選一次。':help.removed?'已排除錯誤選項。':'每種全隊限用一次，每題限用一種。')+'</small>'
+  }
+  q.slice(1).forEach((x,k)=>html+='<button class="choice '+(correct===k?'right':chosen===k?shown?'wrong':'picked':'')+'" '+(t||locked||shown?'disabled':help.removed?.includes(k)||help.miss===k?'disabled class-unused aria-label="已排除"':'')+'>'+ 'ABCD'[k]+'　'+esc(x)+(k===correct?' ✓':'')+(shown?'　'+teams.filter(g=>g.pick===k).length+' 隊':'')+'</button>')
+  html+='<p>'+(shown?(t?'答對 '+teams.filter(g=>g.pick===correct).length+' 隊':chosen===correct?'答對了！獲得 '+teams[team-1].gain+' 顆星':locked?'答錯了，再接再厲！':'這題未作答')+'　正解 '+ 'ABCD'[correct]:t?'已作答 '+active.filter(g=>g.answered).length+' / '+active.length+' 隊':locked?'我方已送出 '+ 'ABCD'[chosen]+'，等待揭曉':'請先討論，由一人點選答案。送出後全隊鎖定。')+'</p>'
+ }else if(done){
+  html+='<h2>挑戰完成！</h2><p>冠軍隊伍</p><h2>'+active.filter(g=>g.points===active[0].points).map(g=>esc(g.title)).join('、')+'</h2><p>★ '+active[0].points+' 顆星</p><h2>虛擬獎金 $'+prize(active[0].points,total)+'</h2>'
+ }else{
+  html+='<h2>'+(t?'邀請各隊加入':'已加入 '+esc(teams[team-1].title))+'</h2><p>'+(t?'請學生輸入房號與暱稱，選擇隊伍。開始後停止加入。':'請等待老師開始。')+'</p><p>共 '+total+' 關，每隊每題只交一份答案。答對得一顆星，每五關有一次雙倍獎勵。</p><p>'+(race?'搶答開啟，最快送出答案的隊伍答對再加一星。':'')+'三個以上選項時可使用二選一或重選護盾，每隊各一次。依星數排名，獎金為遊戲虛擬獎勵。</p>'
+ }
+ if(t&&!done)html+='<button class="go" '+(!a.length?'disabled':'')+'>'+(i<0?'開始挑戰':!shown?'公布答案':i===total-1?'查看成績':'下一題')+'</button>'
+ app.innerHTML=html+'</div><aside class="panel"><h2>'+(i<0?'分組狀況':'星星排行')+'</h2>'+(t?'<small>在線 '+a.filter(p=>p.online).length+' / '+a.length+' 人 ・ 點隊名查看組員</small>':'')+side+'</aside>'+ladder+'</article>'
+ if(t&&i<0){
+ const url=new URL('student.html?room='+id,location.href).href
+ const qr=qrcode(0,'M')
+ qr.addData(url);qr.make()
+ const box=document.createElement('div')
+ box.innerHTML=qr.createImgTag(4,16)+'<p><a style="color:#ffda70" target="_blank" rel="noopener" href="'+url+'">學生入口 · 掃碼加入</a></p>'
+ app.querySelector('.play>div').prepend(box)
+}
+if(t&&!done)app.querySelector('.go').onclick=()=>call(q&&!shown?'reveal':'next',{i})
+ if(app.querySelector('#half')){
+  for(const act of ['half','shield'])app.querySelector('#'+act).onclick=()=>call(act,{i})
+ }
+ if(!t&&q&&!shown&&!locked)app.querySelectorAll('.choice').forEach((b,ans)=>b.onclick=()=>call('answer',{i,ans}))
+}
+auth?call('state'):landing()
+</script></html>
