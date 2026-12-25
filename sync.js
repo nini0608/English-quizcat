@@ -45,7 +45,7 @@ async function host(ref,uid,id){
   try{request=JSON.parse(snap.val())}catch{return}
   if(!request||typeof request.nonce!=='string'||seen.get(student)===request.nonce)return
   const {act,name,team,i,ans,nonce}=request
-  if(!['join','leave','answer','half','shield','state'].includes(act))return
+  if(!['join','leave','answer','half','boost','steal','pass','shield','state'].includes(act))return
   seen.set(student,nonce)
   const key=keys.get(student)
   const view=game({id,key,act:act==='join'&&key?'state':act,name,team,i,ans})
@@ -119,13 +119,25 @@ async function remote(input){
   })
  }
  const g=guest
+ if(act==='state'&&!g.value){
+  const lobby=await ref.child('lobby').get()
+  if(!lobby.exists()){
+   await new Promise(resolve=>setTimeout(resolve,2500))
+   if(!(await ref.child('lobby').get()).exists())return {error:'老師已關閉教室，請重新加入'}
+  }
+ }
  if(act==='state'&&g.value&&!g.value.error&&Date.now()-g.sent<4000)return g.value
  const nonce=crypto.randomUUID()
  g.sent=Date.now()
  g.nonce=nonce
  const reply=new Promise(resolve=>{g.resolve=resolve;setTimeout(resolve,6500)})
  const {name,team,i,ans}=input
- await ref.child('inbox/'+uid).set(JSON.stringify({act,name,team,i,ans,nonce}))
+ try{
+  await ref.child('inbox/'+uid).set(JSON.stringify({act,name,team,i,ans,nonce}))
+ }catch(e){
+  if(e.code==='PERMISSION_DENIED'&&!(await ref.child('lobby').get()).exists())return {error:'教室已關閉，請重新加入'}
+  throw e
+ }
  await reply
  if(g.value?.ack!==nonce)throw Error('請確認老師仍開著教室')
  return g.value

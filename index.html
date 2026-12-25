@@ -48,7 +48,25 @@ textarea{width:100%;min-height:140px;padding:10px;border-radius:10px;font:15px/1
 .aids{display:flex;gap:8px;margin-bottom:8px}.aids button{font-size:15px;padding:10px;flex:1}.aids button:disabled{opacity:.48}
 @media(max-width:1050px){.studio .play{grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr)}.ladder{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ladder h3,.ladder small{grid-column:1/-1}}
 @media(max-width:780px){.studio .play{display:block;padding:12px}.ladder{margin-top:14px;grid-template-columns:1fr 1fr}.studio .choice{font-size:17px;padding:12px}.studio .trail b{min-width:21px}.studio .trail{gap:3px}.studio .wide{width:94%}.studio .panel{padding:10px}.points{font-size:13px}.studio .play h2{margin:14px 0}.studio .live{font-size:15px}}
-[hidden]{display:none!important}#msg:not(:empty){position:fixed;bottom:8px;left:4%;right:4%;background:white;padding:10px;border-radius:10px;z-index:20}</style>
+[hidden]{display:none!important}#msg:not(:empty){position:fixed;bottom:8px;left:4%;right:4%;background:white;padding:10px;border-radius:10px;z-index:20}.drama,.reveal{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(100deg,#342a86,#483ba6);padding:10px 15px;border-radius:13px;color:#fff;font-size:20px}
+.drama b{color:#ffdf82;font-size:26px}.urgent,.reveal{background:linear-gradient(110deg,#9c1d47,#bf3f22)}
+.fuse{height:7px;margin:6px 0 13px;background:#394070;border-radius:8px;overflow:hidden}
+.fuse div{height:100%;background:linear-gradient(90deg,#ff5b6a,#ffda5d)}
+.reveal{justify-content:center;margin-top:15px}.reveal b{font-size:52px;color:#fff6a4}
+.studio #clock{font-size:16px}.drama+.live{margin-top:12px}
+#boost,.risk{background:#701f42;color:#ffeed7;border:1px solid #ff9171;font-size:15px;width:100%;margin-bottom:12px;padding:11px}
+.sound{color:#e6e3ff;background:#302b64;border:1px solid #9485e9;font-size:14px;padding:7px 12px}
+@media(prefers-reduced-motion:no-preference){.urgent b,.reveal b{animation:beat .75s ease-out infinite}.choice.right{animation:glow .7s ease-out}}
+@keyframes beat{50%{transform:scale(1.12)}}@keyframes glow{from{box-shadow:0 0 30px #6affa5}}
+@media(max-width:500px){.drama,.drama b{font-size:17px}.studio #clock{font-size:14px}#boost{font-size:13px}}
+.duel{background:linear-gradient(115deg,#452366,#271c52);border:2px solid #ffd667;border-radius:16px;margin:14px 0;padding:15px}
+.duel section{font-size:21px;color:#ffdd7f;margin-bottom:10px}
+.duel button{font-size:15px;background:#322661;color:white;box-shadow:none;border:1px solid #c2a6ff;padding:10px;width:100%;overflow-wrap:anywhere}
+.duel .targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:10px 0}
+.duel .targets button{background:#ffe189;color:#251641;border:none}
+.duel button:disabled{opacity:.4}
+.transfer{color:#fff3cd;padding:6px 0;overflow-wrap:anywhere}
+</style>
 <svg style="position:absolute;width:0;height:0"><defs>
 <g id="kitty" stroke-width="3"><path fill="#ffb343" d="M13 57 Q8 32 17 9 Q20 4 41 21 Q57 17 73 21 Q94 3 97 11 Q104 31 101 55 Q100 82 56 82 Q14 82 13 57Z"/><path stroke="#cf7424" stroke-width="5" d="M46 23l2 7m9-9v11m11-9-2 7"/><g fill="white"><circle cx="36" cy="49" r="16"/><circle cx="78" cy="49" r="16"/></g><path d="M52 48q5-5 10 0M21 47l-8-3m81 3 7-4M51 66q6 5 6-2 2 7 7 2"/><path stroke-width="6" d="M38 48v4m38-4v4"/><path stroke="#ff8065" stroke-width="5" d="M23 66h6m56 0h6"/></g>
 </defs></svg>
@@ -69,8 +87,8 @@ textarea{width:100%;min-height:140px;padding:10px;border-radius:10px;font:15px/1
 <script src="firebase-config.js"></script>
 <script src="qrcode.js"></script>
 <script src="questions.js"></script>
-<script src="game.js"></script>
-<script src="sync.js"></script>
+<script src="game.js?v=3"></script>
+<script src="sync.js?v=3"></script>
 <script>
 const app=document.querySelector('main'),btn=document.querySelector('#top'),msg=document.querySelector('#msg')
 let auth=JSON.parse(sessionStorage.quizcat||'null'),last='',seq=0
@@ -91,16 +109,18 @@ btn.onclick=()=>{
  <div class="grid names"></div>
  <label for="bank">英文題庫</label><select id="bank"><option value="lesson">L5 · What Are You Doing?</option><option value="basic">基礎單字與文法</option><option value="custom">貼上自訂選擇題</option></select>
  <div id="editor" hidden><small>沿用舊版格式，每行一題。支援單字、文法、時間、發音，正解放第一個，出題時隨機排列。</small><textarea id="custom" placeholder="文法|She ___ reading.|is|am|are"></textarea></div>
- <label for="seconds">每題限時</label><select id="seconds"><option value="0">不限時</option><option>20</option><option selected>30</option><option>60</option></select>
+ <label for="seconds">每題限時</label><select id="seconds"><option value="0">不限時</option><option>10</option><option selected>15</option><option>20</option><option>30</option><option>60</option></select>
+ <label><input type="checkbox" id="stealMode" checked style="width:20px;height:20px;margin:0">搶星大戰</label>
+ <p style="margin:4px 0 14px"><small>每隊整場可搶一次。答對後有 10 秒選對手，搶走 1 星。每隊每題最多被搶一次。</small></p>
  <label><input type="checkbox" id="raceMode" checked style="width:20px;height:20px;margin:0">開啟搶答加分</label>
- <small>每題最快送出的隊伍答對多得 1 星。每隊可用一次二選一及一次重選護盾。</small><button class="go">建立教室</button></article>`
+ <small>每題最快送出的隊伍答對多得 1 星。最終題值 3 星。每隊一張逆轉卡，答對多 2 星，答錯或逾時扣 1 星，最低 0 星。</small><button class="go">建立教室</button></article>`
  const names=app.querySelector('.names')
  const draw=()=>{const old=[...names.children].map(x=>x.value)
  names.innerHTML=Array.from({length:+count.value},(_,j)=>'<input maxlength="12" aria-label="隊名 '+(j+1)+'" style="background:'+color(j+1)+'">').join('')
  ;[...names.children].forEach((x,j)=>x.value=old[j]||'第 '+(j+1)+' 組')}
  count.onchange=draw;draw()
  bank.onchange=()=>editor.hidden=bank.value!=='custom'
- app.querySelector('.go').onclick=()=>call('create',{race:raceMode.checked,count:+count.value,names:[...names.children].map(x=>x.value.trim()),seconds:+seconds.value,bank:bank.value,custom:custom.value})
+ app.querySelector('.go').onclick=()=>call('create',{steal:stealMode.checked,race:raceMode.checked,count:+count.value,names:[...names.children].map(x=>x.value.trim()),seconds:+seconds.value,bank:bank.value,custom:custom.value})
 }
 app.innerHTML=landingTemplate()
 const code=new URLSearchParams(location.search).get('room')
@@ -142,7 +162,7 @@ function board(teams,team,a,q,done,correct,total){
   const rank=active.findIndex(x=>x.points===g.points)+1
   const heading=(done?'第 '+rank+' 名　':'')+'<span class="avatar">'+animal(g.number)+'</span> '+esc(g.title)+(team===g.number?'（我方）':'')
   const status=!g.answered?'未作答':correct==null?'已送出': '選 '+ 'ABCD'[g.pick]+(g.pick===correct?' ✓ 答對':' ✗ 答錯')
-  const info=(g.first?'⚡ 首搶　':'')+(q?status+'　':'')+'在線 '+g.online+'/'+g.size+(g.gain?'　+'+g.gain+' ★':'')
+  const info=(g.usedSteal?'已搶星　':'')+(g.boost?'🔥 逆轉　':'')+(g.first?'⚡ 首搶　':'')+(q?status+'　':'')+'在線 '+g.online+'/'+g.size+(g.gain?'　'+(g.gain>0?'+':'')+g.gain+' ★':'')
   const title='<span class="points">$'+prize(g.points,total)+' · ★ '+g.points+'</span>'+heading+'<small>'+info+'</small>'
   const style='class="team" style="--color:'+color(g.number)+'"'
   if(!a)return '<div '+style+'><div class="summary">'+title+'</div></div>'
@@ -150,34 +170,84 @@ function board(teams,team,a,q,done,correct,total){
   return '<details '+style+' data-group="'+g.number+'" '+(open.has(g.number)?'open':'')+'><summary>'+title+'</summary>'+(rows||'<div class="line">等待組員加入</div>')+'</details>'
  }).join('')
 }
-function render({help,race,teams,team,id,i,teacher:t,people:a,q,total,chosen,correct,name,remaining,reward}){
+let audioCtx,muted=false,lastCue=''
+document.addEventListener('click',()=>{
+ if(!document.querySelector('#raceMode')&&!auth?.host)return
+ if(window.AudioContext){
+  audioCtx??=new AudioContext()
+  audioCtx.resume().catch(()=>{})
+ }
+},true)
+function pulse(delay,strength){
+ if(!audioCtx||muted)return
+ const at=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),v=audioCtx.createGain()
+ o.frequency.setValueAtTime(145,at)
+ o.frequency.exponentialRampToValueAtTime(49,at+.14)
+ v.gain.setValueAtTime(.001,at)
+ v.gain.exponentialRampToValueAtTime(strength,at+.008)
+ v.gain.exponentialRampToValueAtTime(.001,at+.23)
+ o.connect(v).connect(audioCtx.destination)
+ o.start(at);o.stop(at+.25)
+}
+function render({steal,stealTime,options=[],freeze,seconds,help,race,teams,team,id,i,teacher:t,people:a,q,total,chosen,correct,name,remaining,reward}){
  document.body.classList.add('studio');app.className='wide';btn.hidden=false;btn.textContent='離開教室';btn.onclick=home
  const done=i===total,shown=correct!=null,locked=chosen!=null
  const active=teams.filter(g=>g.size)
+ const waiting=active.filter(g=>!g.answered).length
+ const final=q&&i===total-1
+ const urgent=remaining!=null&&remaining<=5
+ const boosted=teams[team-1]?.boost
+ const cue=[id,i,remaining,freeze,shown].join('/')
+ if(t&&q&&cue!==lastCue){
+  lastCue=cue
+  if(urgent||freeze){pulse(0,.28);pulse(.19,.18)}
+  if(shown)pulse(0,.45)
+ }
  const side=board(teams,team,a,q,done,correct,total)
  const first=teams.find(g=>g.first)
  const max=total+Math.floor(total/5)
  const stars=t?Math.max(0,...active.map(g=>g.points)):teams[team-1].points
  const milestones=[...new Set(Array.from({length:Math.min(max,12)},(_,j)=>Math.floor((j*max)/Math.min(max,12))+1))]
  const ladder='<div class="ladder"><h3>虛擬獎金階梯</h3><small>'+(t?'領先隊伍':'我方')+'　★ '+stars+'</small>'+milestones.reverse().map(n=>'<div class="'+(stars>=n?'hit':'')+'"><span>★ '+n+'</span>$'+prize(n,total)+'</div>').join('')+'</div>'
- let html='<section><b>房號　'+id+'</b>'+(t?'老師控台':esc(teams[team-1].title)+' ・ '+esc(name))+'</section><article class="play"><div>'
+ let html='<section><b>房號　'+id+'</b>'+(t?'<button class="sound" onclick="muted=!muted;this.textContent=muted?&quot;音效 關&quot;:&quot;音效 開&quot;">'+(muted?'音效 關':'音效 開')+'</button>':esc(teams[team-1].title)+' ・ '+esc(name))+'</section><article class="play"><div>'
  if(q){
+  html+='<div class="drama '+(urgent?'urgent':'')+'">'+(final?'最終決戰 ・ 3 星':freeze?'答案已鎖定':shown?'本題揭曉':urgent?'最後衝刺':'全隊挑戰')+'<b>'+(freeze?'揭曉倒數 '+freeze:shown?'正解 '+ 'ABCD'[correct]:remaining!=null?remaining+' 秒':'不限時')+'</b></div>'
+  if(shown&&steal){
+   const log=teams.filter(g=>g.took).map(g=>'<div class="transfer">'+esc(g.title)+' 從 '+esc(teams[g.took-1].title)+' 搶走 1 ★</div>').join('')
+   if(stealTime||log){
+    html+='<div class="duel"><section>✦ 搶星大戰 <b>'+(stealTime?stealTime+' 秒':'本回合結算')+'</b></section>'+log
+    if(stealTime&&options.length){
+     html+='<small>點選對手搶 1 星，整場只能成功一次。</small><div class="targets">'
+     for(const g of active.filter(g=>g.number!==team)){
+      html+='<button data-target="'+g.number+'" '+(options.includes(g.number)?'':'disabled')+'>'+animal(g.number)+' '+esc(g.title)+'　★ '+g.points+'</button>'
+     }
+     html+='</div><button data-target="0">這題先不搶</button>'
+    }else if(stealTime)html+='<small>'+(t?'答對的隊伍正在選擇對手。每隊本題最多失去 1 星。':'等待其他隊伍選擇…')+'</small>'
+    html+='</div>'
+   }
+  }
+  if(remaining!=null)html+='<div class="fuse"><div style="width:'+100*remaining/seconds+'%"></div></div>'
   html+='<div class="live">'+(race?(first?'⚡ '+esc(first.title)+' 搶先送出':'⚡ 搶答中　首隊答對加 1 星'):'✦ 全班共答')+'</div>'
-  html+='<section>第 '+(i+1)+' / '+total+' 關　★ × '+reward+'<b id="clock">'+(remaining==null?'':remaining+' 秒')+'</b></section>'
-  html+='<div class="trail">'+Array.from({length:total},(_,j)=>'<b class="'+(j<i?'past':j===i?'now':'')+'">'+((j+1)%5===0?'★':j+1)+'</b>').join('')+'</div><h2>'+esc(q[0])+'</h2>'
-  if(!t&&!shown&&!locked&&q.length>3){
+  html+='<section>第 '+(i+1)+' / '+total+' 關　★ × '+reward+'<b id="clock">'+(shown?'':freeze?'停止作答':waiting?'還有 '+waiting+' 隊':'全隊已送出')+'</b></section>'
+  html+='<div class="trail">'+Array.from({length:total},(_,j)=>'<b class="'+(j<i?'past':j===i?'now':'')+'">'+(j===total-1?'♛':(j+1)%5===0?'★':j+1)+'</b>').join('')+'</div><h2>'+esc(q[0])+'</h2>'
+  if(!t&&!freeze&&!shown&&!locked&&!help.removed&&!help.retry&&help.miss==null){
+   if(!help.spent)html+='<button id="boost">🔥 使用逆轉卡　答對 +2 ★ ／ 錯或逾時 −1 ★</button>'
+   if(boosted)html+='<p class="risk">逆轉卡已啟動！答對多兩星，錯或逾時扣一星</p>'
+  }
+  if(!t&&!freeze&&!boosted&&!shown&&!locked&&q.length>3){
    const used=help.retry||help.removed||help.miss!=null
    html+='<div class="aids"><button id="half" '+(used||!help.half?'disabled':'')+'>½ 二選一 '+(help.half?'':'已用')+'</button><button id="shield" '+(used||!help.shield?'disabled':'')+'>◈ 重選護盾 '+(help.shield?'':'已用')+'</button></div>'
    html+='<small>'+(help.miss!=null?'護盾生效！請再選一次。':help.retry?'已啟用護盾，答錯可以再選一次。':help.removed?'已排除錯誤選項。':'每種全隊限用一次，每題限用一種。')+'</small>'
   }
-  q.slice(1).forEach((x,k)=>html+='<button class="choice '+(correct===k?'right':chosen===k?shown?'wrong':'picked':'')+'" '+(t||locked||shown?'disabled':help.removed?.includes(k)||help.miss===k?'disabled class-unused aria-label="已排除"':'')+'>'+ 'ABCD'[k]+'　'+esc(x)+(k===correct?' ✓':'')+(shown?'　'+teams.filter(g=>g.pick===k).length+' 隊':'')+'</button>')
-  html+='<p>'+(shown?(t?'答對 '+teams.filter(g=>g.pick===correct).length+' 隊':chosen===correct?'答對了！獲得 '+teams[team-1].gain+' 顆星':locked?'答錯了，再接再厲！':'這題未作答')+'　正解 '+ 'ABCD'[correct]:t?'已作答 '+active.filter(g=>g.answered).length+' / '+active.length+' 隊':locked?'我方已送出 '+ 'ABCD'[chosen]+'，等待揭曉':'請先討論，由一人點選答案。送出後全隊鎖定。')+'</p>'
+  q.slice(1).forEach((x,k)=>html+='<button class="choice '+(correct===k?'right':chosen===k?shown?'wrong':'picked':'')+'" '+(t||locked||shown||freeze?'disabled':help.removed?.includes(k)||help.miss===k?'disabled class-unused aria-label="已排除"':'')+'>'+ 'ABCD'[k]+'　'+esc(x)+(k===correct?' ✓':'')+(shown?'　'+teams.filter(g=>g.pick===k).length+' 隊':'')+'</button>')
+  if(freeze)html+='<div class="reveal">全班鎖答　<b>'+freeze+'</b>　即將揭曉</div>'
+  else html+='<p>'+(shown?(t?'答對 '+teams.filter(g=>g.pick===correct).length+' 隊':chosen===correct?'答對了！獲得 '+teams[team-1].gain+' 顆星':locked?'答錯了，再接再厲！':'這題未作答')+'　正解 '+ 'ABCD'[correct]:t?'已作答 '+active.filter(g=>g.answered).length+' / '+active.length+' 隊':locked?'我方已送出 '+ 'ABCD'[chosen]+'，等待揭曉':'請先討論，由一人點選答案。送出後全隊鎖定。')+'</p>'
  }else if(done){
   html+='<h2>挑戰完成！</h2><p>冠軍隊伍</p><h2>'+active.filter(g=>g.points===active[0].points).map(g=>esc(g.title)).join('、')+'</h2><p>★ '+active[0].points+' 顆星</p><h2>虛擬獎金 $'+prize(active[0].points,total)+'</h2>'
  }else{
-  html+='<h2>'+(t?'邀請各隊加入':'已加入 '+esc(teams[team-1].title))+'</h2><p>'+(t?'請學生輸入房號與暱稱，選擇隊伍。開始後停止加入。':'請等待老師開始。')+'</p><p>共 '+total+' 關，每隊每題只交一份答案。答對得一顆星，每五關有一次雙倍獎勵。</p><p>'+(race?'搶答開啟，最快送出答案的隊伍答對再加一星。':'')+'三個以上選項時可使用二選一或重選護盾，每隊各一次。依星數排名，獎金為遊戲虛擬獎勵。</p>'
+  html+='<h2>'+(t?'邀請各隊加入':'已加入 '+esc(teams[team-1].title))+'</h2><p>'+(t?'請學生輸入房號與暱稱，選擇隊伍。開始後停止加入。':'請等待老師開始。')+'</p><p>共 '+total+' 關，每隊每題只交一份答案。答對得一顆星，每五關值兩星，最終題改為三星。每隊可用一次逆轉卡，答對多兩星，答錯或逾時扣一星，最低零星。</p><p>'+(steal?'答對後有 10 秒搶走對手 1 星，每隊整場限用一次。':'')+(race?'搶答開啟，最快送出答案的隊伍答對再加一星。':'')+'三個以上選項時可使用二選一或重選護盾，每隊各一次。依星數排名，獎金為遊戲虛擬獎勵。</p>'
  }
- if(t&&!done)html+='<button class="go" '+(!a.length?'disabled':'')+'>'+(i<0?'開始挑戰':!shown?'公布答案':i===total-1?'查看成績':'下一題')+'</button>'
+ if(t&&!done&&!freeze)html+='<button class="go" '+(!a.length?'disabled':'')+'>'+(i<0?'開始挑戰':!shown?'鎖定答案 ・ 倒數揭曉':stealTime?'提前結束搶星':i===total-1?'查看成績':'下一題')+'</button>'
  app.innerHTML=html+'</div><aside class="panel"><h2>'+(i<0?'分組狀況':'星星排行')+'</h2>'+(t?'<small>在線 '+a.filter(p=>p.online).length+' / '+a.length+' 人 ・ 點隊名查看組員</small>':'')+side+'</aside>'+ladder+'</article>'
  if(t&&i<0){
  const url=new URL('student.html?room='+id,location.href).href
@@ -187,11 +257,18 @@ function render({help,race,teams,team,id,i,teacher:t,people:a,q,total,chosen,cor
  box.innerHTML=qr.createImgTag(4,16)+'<p><a style="color:#ffda70" target="_blank" rel="noopener" href="'+url+'">學生入口 · 掃碼加入</a></p>'
  app.querySelector('.play>div').prepend(box)
 }
-if(t&&!done)app.querySelector('.go').onclick=()=>call(q&&!shown?'reveal':'next',{i})
+if(t&&!done&&!freeze)app.querySelector('.go').onclick=()=>call(q&&!shown?'reveal':stealTime?'closeSteal':'next',{i})
+ app.querySelectorAll('[data-target]').forEach(b=>b.onclick=()=>{
+  const ans=Number(b.dataset.target)
+  app.querySelectorAll('[data-target]').forEach(x=>x.disabled=true)
+  last=''
+  call(ans?'steal':'pass',{i,ans})
+ })
  if(app.querySelector('#half')){
   for(const act of ['half','shield'])app.querySelector('#'+act).onclick=()=>call(act,{i})
  }
- if(!t&&q&&!shown&&!locked)app.querySelectorAll('.choice').forEach((b,ans)=>b.onclick=()=>call('answer',{i,ans}))
+ if(app.querySelector('#boost'))app.querySelector('#boost').onclick=()=>call('boost',{i})
+ if(!t&&q&&!freeze&&!shown&&!locked)app.querySelectorAll('.choice').forEach((b,ans)=>b.onclick=()=>call('answer',{i,ans}))
 }
 auth?call('state'):landing()
 </script></html>
